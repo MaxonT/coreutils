@@ -1,0 +1,16 @@
+name: coreutils feedback validation
+on:
+  push:
+    branches:
+      - 'tmp/ci-*'
+permissions:
+  contents: read
+jobs:
+  focused-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test affected utilities
+        run: cargo test --locked --no-default-features --features "basename dirname readlink realpath du"
